@@ -1,0 +1,5 @@
+*.sql   linguist-detectable=true
+*.sql   linguist-language=SQL
+*.yml   linguist-detectable=true
+*.md    linguist-documentation=true
+Makefile linguist-detectable=true
