@@ -14,7 +14,7 @@
 - **"Which team owes the gap?" needs an answer, not a shrug.** The reconciliation allocates every billed credit to a team by fair-share of active time per warehouse-hour, so the bill ties out exactly.
 - **The offender list only means something after reconciliation.** Ranking queries by naive credits ranks them by execution time; ranking by fair-share credits ranks them by actual dollar cost, including their share of the idle they caused.
 
-## Executive summary
+## Summary
 
 Attributing Snowflake spend to teams starts with `QUERY_HISTORY` because that is where users and warehouses live. The natural first cut is to compute cost per query as `execution_time_hours * credits_per_hour` and sum by user. Most FinOps dashboards ship on that method, and it is wrong in a specific way. Warehouse compute is billed by wall clock (`WAREHOUSE_METERING_HISTORY.CREDITS_USED_COMPUTE`), not by summed query time. When queries overlap, or when a warehouse stays warm for the auto-suspend delay after the last query, the bill charges for seconds no query line item can claim.
 
